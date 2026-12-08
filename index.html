@@ -197,10 +197,10 @@ h1 span::after{content:"_";color:var(--term);margin-left:.08em;animation:blink 1
 .term .tb i{width:10px;height:10px;border-radius:50%;background:#2a3346;display:inline-block}
 .term .tb b{margin-left:10px;font-weight:500;letter-spacing:.04em}
 .term pre{margin:0;padding:16px 18px;min-height:250px;white-space:pre-wrap;word-break:break-all;color:#c7d1e3}
-.term .p{color:var(--term)}.term .d{color:var(--mut)}.term .r{color:var(--bad)}.term .g{color:var(--ok)}.term .y{color:var(--warn)}.term .c{color:var(--acc2)}
-.term .cur{display:inline-block;width:8px;height:15px;background:var(--term);vertical-align:-2px;animation:blink 1.05s steps(1) infinite}
+.term pre span{background:none!important;display:inline!important;padding:0!important;border:0!important;width:auto!important;height:auto!important}.term .tp{color:var(--term)}.term .td{color:var(--mut)}.term .tr{color:var(--bad)}.term .tg{color:var(--ok)}.term .ty{color:var(--warn)}.term .tc{color:var(--acc2)}
+.term pre .cur{display:inline-block!important;width:8px!important;height:15px!important;background:var(--term)!important}.term .cur{display:inline-block;width:8px;height:15px;background:var(--term);vertical-align:-2px;animation:blink 1.05s steps(1) infinite}
 .hexline{font:11px/1 var(--mono);color:rgba(147,161,187,.5);letter-spacing:.12em;margin-top:10px;white-space:nowrap;overflow:hidden}
-@media (prefers-reduced-motion:reduce){#codeRain{display:none}h1 span::after,.term .cur{animation:none}}
+@media (prefers-reduced-motion:reduce){#codeRain{display:none}h1 span::after,.term pre .cur{display:inline-block!important;width:8px!important;height:15px!important;background:var(--term)!important}.term .cur{animation:none}}
 </style>
 </head>
 <body>
@@ -540,16 +540,16 @@ h1 span::after{content:"_";color:var(--term);margin-left:.08em;animation:blink 1
 <script>
 (function(){
 var R=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var L=[['p','$ '],['','curl -sL https://raw.githubusercontent.com/douggarceau/ai-sentry/main/scanner/ai_sentry.py | python3 -\n',1],
-['d','\n  AI Sentry 0.1.0  ·  read-only scan  ·  nothing leaves this computer\n\n'],
-['','  scanning  AI apps                               '],['d','done   '],['g','clear\n'],
-['','  scanning  Browser extensions                    '],['d','done   '],['g','clear\n'],
-['','  scanning  AI agents and tool servers            '],['d','done   '],['r','1 critical\n'],
-['','  scanning  AI keys in files                      '],['d','done   '],['r','1 critical\n'],
-['','  scanning  Hidden AI instructions in documents   '],['d','done   '],['r','1 critical\n'],
-['','  scanning  Local AI servers                      '],['d','done   '],['g','clear\n'],
-['','\n  Exposure index: '],['y','65  MODERATE'],['d','   ·   3 critical, 0 warnings, 2 AI components\n'],
-['','  Report saved: '],['c','~/AI-Sentry-Report.html\n'],['d','\n  demo output · sample machine\n'],['p','$ ']];
+var L=[['tp','$ '],['','curl -sL https://raw.githubusercontent.com/douggarceau/ai-sentry/main/scanner/ai_sentry.py | python3 -\n',1],
+['td','\n  AI Sentry 0.1.0  ·  read-only scan  ·  nothing leaves this computer\n\n'],
+['','  scanning  AI apps                               '],['td','done   '],['tg','clear\n'],
+['','  scanning  Browser extensions                    '],['td','done   '],['tg','clear\n'],
+['','  scanning  AI agents and tool servers            '],['td','done   '],['tr','1 critical\n'],
+['','  scanning  AI keys in files                      '],['td','done   '],['tr','1 critical\n'],
+['','  scanning  Hidden AI instructions in documents   '],['td','done   '],['tr','1 critical\n'],
+['','  scanning  Local AI servers                      '],['td','done   '],['tg','clear\n'],
+['','\n  Exposure index: '],['ty','65  MODERATE'],['td','   ·   3 critical, 0 warnings, 2 AI components\n'],
+['','  Report saved: '],['tc','~/AI-Sentry-Report.html\n'],['td','\n  demo output · sample machine\n'],['tp','$ ']];
 var o=document.getElementById('termOut');if(!o)return;
 function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 var html='',i=0,j=0;

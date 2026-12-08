@@ -177,6 +177,30 @@ footer{padding:40px 0 56px;color:var(--mut);font-size:13.5px}
 footer .wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
 footer nav{margin-left:auto;display:flex;gap:22px}
 @media (max-width:960px){.hgrid,.two{grid-template-columns:1fr}.grid3,.steps{grid-template-columns:1fr}.step+.step{border-left:0;border-top:1px solid var(--line)}.plans{grid-template-columns:1fr}.nav nav{display:none}.hero{padding:64px 0}section.s{padding:72px 0}.govbox{padding:28px}}
+
+/* ===== Coder layer (Dec 8, 2026) ===== */
+:root{--mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;--term:#3ccf8e}
+body{background:radial-gradient(1200px 600px at 70% -10%,rgba(90,169,255,.10),transparent 60%),var(--bg)}
+#codeRain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.13}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+main,header,footer{position:relative;z-index:1}
+h1,h2,h3,.btn,nav a{font-family:var(--mono)!important;letter-spacing:-.02em}
+h1{font-weight:700}
+h1 span::after{content:"_";color:var(--term);margin-left:.08em;animation:blink 1.05s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sh .mono,.hero .mono{color:var(--term)!important}
+.sh .mono::before{content:"// " attr(data-n) " ";color:var(--mut)}
+.hero .mono::before{content:">_ ";color:var(--term)}
+.btn.pri{box-shadow:0 0 0 1px rgba(60,207,142,.35),0 0 24px rgba(60,207,142,.18)}
+.term{margin:34px 0 0;border:1px solid var(--line2);border-radius:12px;background:rgba(4,8,15,.92);overflow:hidden;font:13px/1.65 var(--mono);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.term .tb{display:flex;align-items:center;gap:7px;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--mut);font-size:11.5px}
+.term .tb i{width:10px;height:10px;border-radius:50%;background:#2a3346;display:inline-block}
+.term .tb b{margin-left:10px;font-weight:500;letter-spacing:.04em}
+.term pre{margin:0;padding:16px 18px;min-height:250px;white-space:pre-wrap;word-break:break-all;color:#c7d1e3}
+.term .p{color:var(--term)}.term .d{color:var(--mut)}.term .r{color:var(--bad)}.term .g{color:var(--ok)}.term .y{color:var(--warn)}.term .c{color:var(--acc2)}
+.term .cur{display:inline-block;width:8px;height:15px;background:var(--term);vertical-align:-2px;animation:blink 1.05s steps(1) infinite}
+.hexline{font:11px/1 var(--mono);color:rgba(147,161,187,.5);letter-spacing:.12em;margin-top:10px;white-space:nowrap;overflow:hidden}
+@media (prefers-reduced-motion:reduce){#codeRain{display:none}h1 span::after,.term .cur{animation:none}}
 </style>
 </head>
 <body>
@@ -213,6 +237,12 @@ footer nav{margin-left:auto;display:flex;gap:22px}
    </div>
   </div>
 
+
+  <div class="term" aria-label="Sample AI Sentry scan in a terminal">
+   <div class="tb"><i></i><i></i><i></i><b>ai-sentry — zsh — 112×24</b></div>
+   <pre id="termOut"></pre>
+  </div>
+  <div class="hexline" id="hexline" aria-hidden="true"></div>
   <div class="cc" aria-label="AI Sentry command center, demo with simulated data">
    <div class="ccbar">
     <span class="live"><i></i>SCAN ACTIVE</span>
@@ -304,7 +334,7 @@ footer nav{margin-left:auto;display:flex;gap:22px}
 
 <section class="s" id="finds">
  <div class="wrap">
-  <div class="sh"><div class="mono">What it finds</div><h2>The AI attack surface, inventoried.</h2><p>AI tools now read files, browse the web and act on their own. AI Sentry shows where that access lives and where it can be turned against you.</p></div>
+  <div class="sh"><div class="mono" data-n="01">What it finds</div><h2>The AI attack surface, inventoried.</h2><p>AI tools now read files, browse the web and act on their own. AI Sentry shows where that access lives and where it can be turned against you.</p></div>
   <div class="grid3">
    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>AI apps and assistants</h3><p>Every installed AI app and chat assistant, with the files, microphone, screen and accounts each one is allowed to use.</p></div>
    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="5"/></svg></div><h3>Autonomous agents</h3><p>AI agents and their tool connections, flagged when they can write files, send messages or run commands without a person approving.</p></div>
@@ -318,7 +348,7 @@ footer nav{margin-left:auto;display:flex;gap:22px}
 
 <section class="s" id="how">
  <div class="wrap">
-  <div class="sh"><div class="mono">How it works</div><h2>One scan. A clear answer.</h2><p>No setup project, no cloud account, no agent phoning home.</p></div>
+  <div class="sh"><div class="mono" data-n="02">How it works</div><h2>One scan. A clear answer.</h2><p>No setup project, no cloud account, no agent phoning home.</p></div>
   <div class="steps">
    <div class="step"><div class="n">01 / SCAN</div><h3>Scan on the device</h3><p>AI Sentry inspects the computer locally in a few minutes. Nothing is changed and nothing is uploaded.</p></div>
    <div class="step"><div class="n">02 / SCORE</div><h3>Rate every finding</h3><p>Each item is rated red, yellow or green and tied to the framework that describes the risk.</p></div>
@@ -330,7 +360,7 @@ footer nav{margin-left:auto;display:flex;gap:22px}
 
 <section class="s" id="threat">
  <div class="wrap">
-  <div class="sh"><div class="mono">Threat model</div><h2>How an AI attack actually happens.</h2><p>The attacker never touches your computer. They plant instructions where your AI will read them, and let your AI do the work with the access you already gave it.</p></div>
+  <div class="sh"><div class="mono" data-n="03">Threat model</div><h2>How an AI attack actually happens.</h2><p>The attacker never touches your computer. They plant instructions where your AI will read them, and let your AI do the work with the access you already gave it.</p></div>
   <div class="diag">
    <div class="cap"><span class="mono">Indirect prompt injection · kill chain</span><span class="mono">MITRE ATLAS AML.T0051</span></div>
    <svg viewBox="0 0 1100 250" role="img" aria-label="Diagram: attacker plants instructions in content, an AI agent reads it, uses its tools, and data leaves the machine. AI Sentry checkpoints sit at each stage.">
@@ -359,7 +389,7 @@ footer nav{margin-left:auto;display:flex;gap:22px}
 
 <section class="s" id="engine">
  <div class="wrap">
-  <div class="sh"><div class="mono">Detection engine</div><h2>Under the hood.</h2><p>A local, rules-driven pipeline. Collectors read the system state, a normalizer turns it into one graph of AI components and their privileges, and the rule engine scores every edge in that graph.</p></div>
+  <div class="sh"><div class="mono" data-n="04">Detection engine</div><h2>Under the hood.</h2><p>A local, rules-driven pipeline. Collectors read the system state, a normalizer turns it into one graph of AI components and their privileges, and the rule engine scores every edge in that graph.</p></div>
   <div class="diag">
    <div class="cap"><span class="mono">Scan pipeline · on-device</span><span class="mono">No network egress</span></div>
    <svg viewBox="0 0 1100 300" role="img" aria-label="Pipeline diagram: eight collectors feed a normalizer that builds an AI asset graph, then a rule engine, risk scoring and the report.">
@@ -428,7 +458,7 @@ footer nav{margin-left:auto;display:flex;gap:22px}
 
 <section class="s" id="security">
  <div class="wrap two">
-  <div class="sh" style="margin:0"><div class="mono">Security and privacy</div><h2>Built to be trusted on sensitive machines.</h2><p>A security tool should never become the risk. AI Sentry is designed so it can run where the stakes are highest.</p></div>
+  <div class="sh" style="margin:0"><div class="mono" data-n="05">Security and privacy</div><h2>Built to be trusted on sensitive machines.</h2><p>A security tool should never become the risk. AI Sentry is designed so it can run where the stakes are highest.</p></div>
   <ul class="list">
    <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><div><b>Your data stays on your device</b><span>Scans run locally. Reports are saved where you choose, and nothing is sent to us.</span></div></li>
    <li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg><div><b>Read-only by design</b><span>AI Sentry reports and recommends. It never deletes, quarantines or modifies anything on its own.</span></div></li>
@@ -456,7 +486,7 @@ footer nav{margin-left:auto;display:flex;gap:22px}
 
 <section class="s" id="pricing">
  <div class="wrap">
-  <div class="sh"><div class="mono">Pricing</div><h2>Simple licensing.</h2><p>Early-access pricing. Final pricing will be published at general release.</p></div>
+  <div class="sh"><div class="mono" data-n="06">Pricing</div><h2>Simple licensing.</h2><p>Early-access pricing. Final pricing will be published at general release.</p></div>
   <div class="plans">
    <div class="plan hl">
     <div class="mono">Professional</div>
@@ -503,6 +533,41 @@ footer nav{margin-left:auto;display:flex;gap:22px}
  function tick(){var d=new Date(),t=d.toTimeString().slice(0,8),e=E[k%E.length];k++;var r=document.createElement('div');r.innerHTML='<span class="t">'+t+'</span><span class="lv '+e[0]+'">'+lab[e[0]]+'</span><em>'+e[1]+'</em>';fd.appendChild(r);while(fd.children.length>11)fd.removeChild(fd.firstChild)}
  for(var z=0;z<4;z++)tick();setInterval(tick,1700);
  var ck=document.getElementById('clk');function cl(){ck.textContent=new Date().toISOString().slice(11,19)+' UTC'}cl();setInterval(cl,1000);
+})();
+</script>
+
+<canvas id="codeRain" aria-hidden="true"></canvas>
+<script>
+(function(){
+var R=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var L=[['p','$ '],['','curl -sL https://raw.githubusercontent.com/douggarceau/ai-sentry/main/scanner/ai_sentry.py | python3 -\n',1],
+['d','\n  AI Sentry 0.1.0  ·  read-only scan  ·  nothing leaves this computer\n\n'],
+['','  scanning  AI apps                               '],['d','done   '],['g','clear\n'],
+['','  scanning  Browser extensions                    '],['d','done   '],['g','clear\n'],
+['','  scanning  AI agents and tool servers            '],['d','done   '],['r','1 critical\n'],
+['','  scanning  AI keys in files                      '],['d','done   '],['r','1 critical\n'],
+['','  scanning  Hidden AI instructions in documents   '],['d','done   '],['r','1 critical\n'],
+['','  scanning  Local AI servers                      '],['d','done   '],['g','clear\n'],
+['','\n  Exposure index: '],['y','65  MODERATE'],['d','   ·   3 critical, 0 warnings, 2 AI components\n'],
+['','  Report saved: '],['c','~/AI-Sentry-Report.html\n'],['d','\n  demo output · sample machine\n'],['p','$ ']];
+var o=document.getElementById('termOut');if(!o)return;
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+var html='',i=0,j=0;
+function render(extra){o.innerHTML=html+(extra||'')+'<span class="cur"></span>'}
+if(R){L.forEach(function(x){html+='<span class="'+x[0]+'">'+esc(x[1])+'</span>'});render();}
+else{(function step(){if(i>=L.length){render();setTimeout(function(){html='';i=0;j=0;step()},6500);return}
+var x=L[i],typing=x[2];
+if(typing&&j<x[1].length){j+=2;render('<span>'+esc(x[1].slice(0,j))+'</span>');setTimeout(step,18);return}
+html+='<span class="'+x[0]+'">'+esc(x[1])+'</span>';i++;j=0;render();
+setTimeout(step,/scanning/.test(x[1])?90:(x[0]==='d'&&/done/.test(x[1])?380:60))})();}
+var h=document.getElementById('hexline');
+function hex(){var a='';for(var k=0;k<14;k++)a+=(Math.random()*0xffffffff>>>0).toString(16).padStart(8,'0')+'  ';h.textContent='0x'+a}
+if(h){hex();if(!R)setInterval(hex,1400)}
+var c=document.getElementById('codeRain');if(!c||R)return;var x=c.getContext('2d'),W,H,cols,y,F=14,ch='01{}[]()<>=;:/*$#@abcdef0123456789';
+function sz(){W=c.width=innerWidth;H=c.height=innerHeight;cols=Math.floor(W/F);y=Array(cols).fill(0).map(function(){return Math.random()*H/F})}
+sz();addEventListener('resize',sz);
+setInterval(function(){x.fillStyle='rgba(7,11,20,.18)';x.fillRect(0,0,W,H);x.font=F+'px monospace';
+for(var k=0;k<cols;k++){x.fillStyle=Math.random()<.04?'#8ad4ff':'#3ccf8e';x.fillText(ch[Math.random()*ch.length|0],k*F,y[k]*F);if(y[k]*F>H&&Math.random()>.975)y[k]=0;y[k]++}},70);
 })();
 </script>
 </body>

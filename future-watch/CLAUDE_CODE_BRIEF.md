@@ -58,7 +58,17 @@ These are the owner's messages from the build conversation, in order:
 - Predictive Policing & Risk Scoring
 - Social Graph Analysis
 
-**SOCIAL MEDIA (owner to decide):** The outline lists Social Media as a fifth dropdown with no subcategories ("The call excerpts only identify the parent category"). The first instructions said to leave it out. Leave it out until the owner supplies its subcategories.
+**SOCIAL MEDIA** (added as the fifth dropdown after the owner said "you solve all these"; the outline named the category but gave no subcategories, so these were chosen to match the site's purpose):
+
+1. Hacked Accounts & Recovery
+2. Impersonation & Fake Profiles
+3. Shopping & Investment Scams
+4. Romance Scams & Sextortion
+5. Deepfakes & AI-Generated Content
+6. Privacy Settings & Oversharing
+7. Kids & Teens Online
+
+That makes 42 menu links in total.
 
 ## Technical requirements
 
@@ -108,6 +118,14 @@ These are the owner's messages from the build conversation, in order:
 | Voiceprint Recognition | **Family Code Word Setup**: a printable plan for checking a caller's identity against voice-clone scams. | Built and tested |
 | Thermal Imaging & Night Vision; Acoustic Sensors; Gait Recognition; Iris & Fingerprint Matching; Predictive Policing & Risk Scoring | Information only: there is no useful consumer tool for these. Keep the sourced sections. | Done (sections exist) |
 
+### Social Media
+
+| Subcategory | Tool | Status |
+|---|---|---|
+| Hacked Accounts & Recovery | **Hacked Account Recovery**: tick what happened, get a verdict, then platform-by-platform recovery steps for Facebook, Instagram, TikTok and X. | Built and tested |
+| Impersonation & Fake Profiles; Romance Scams; Shopping & Investment Scams; Kids & Teens | **Fake Profile Check**: tick what fits a profile or message to see how likely it is to be fake. | Built and tested |
+| Deepfakes; Privacy Settings | Reuse Family Code Word Setup, Photo Location Remover and Browser Exposure Check. | Linked |
+
 ## Already done
 
 - The site, `MENU`, four dropdowns, 35 links and the four topic pages with sourced sections, tested on desktop (mouse and keyboard) and on a phone (touch), including the Back button.
@@ -116,6 +134,6 @@ These are the owner's messages from the build conversation, in order:
 
 ## Still to do
 
-1. All 15 tools in the tables above are built, tested on desktop and phone, linked from their subcategories and listed on the homepage.
-2. Check the outside source links once the build has internet access. The build machine blocks outside websites, so none have been opened yet.
-3. Ask the owner whether Social Media should be added, and with which subcategories.
+1. All 17 tools are built, tested on desktop and phone, linked from their subcategories and listed on the homepage.
+2. Source links: checked automatically by `.github/workflows/future-watch-links.yml` (runs `_build/check_links.py` on every push to `future-watch/` and every Monday). The latest run has no broken links. A few sites (ftc.gov, consumer.ftc.gov, fbi.gov, justia.com, gao.gov, owasp.org) refuse automated checks; the checker reports those as warnings, not failures.
+3. Hosting: the site is published as a claude.ai artifact (https://claude.ai/artifact/Nm7cJTjvVoKVA1ifBT7zFe). To put it on a public domain later, any static host works (GitHub Pages from `main`, Netlify, Cloudflare Pages); there is no build step.

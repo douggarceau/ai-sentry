@@ -14,7 +14,8 @@ def crawl(starts, host, limit):
         seen.add(u)
         try: final, t = get(u)
         except Exception as e:
-            continue
+            print(f"::notice title=fetch fail::{u} {str(e)[:100]}"); continue
+        if len(seen) <= 3: print(f"::notice title=fetched::{u} -> {final} len={len(t)} hrefs={len(re.findall('href=', t))} sample={re.findall(r'href=.([^ >]{5,60})', t)[20:26]}")
         for h in re.findall(r'href="([^"#]+)"', t):
             a = urllib.parse.urljoin(final, h).split("?")[0]
             if urllib.parse.urlparse(a).netloc != host: continue

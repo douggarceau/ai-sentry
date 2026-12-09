@@ -9,7 +9,7 @@ work in a browser.
 import concurrent.futures, pathlib, re, sys, urllib.request, urllib.error, urllib.parse, ssl, html
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SKIP = ("fonts.googleapis.com", "fonts.gstatic.com", "api.pwnedpasswords.com", "example-tracker", "openstreetmap.org/?mlat")
+SKIP = ("fonts.googleapis.com", "usps-redelivery.top", "fonts.gstatic.com", "api.pwnedpasswords.com", "example-tracker", "openstreetmap.org/?mlat")
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 GH = len(sys.argv) > 1 and sys.argv[1] == "--github"
 

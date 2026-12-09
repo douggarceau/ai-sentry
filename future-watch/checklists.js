@@ -4,6 +4,7 @@
   const FW = root.FW;
   const C = "consumer-financial-security.html";
   const S = "ai-surveillance-tracking.html";
+  const M = "social-media.html";
   const ext = (t, u) => ({ t, u, ext: true });
   const int = (t, u) => ({ t, u });
 
@@ -142,6 +143,102 @@
       },
       links: [ext("NMLS Consumer Access: check a lender's license", "https://www.nmlsconsumeraccess.org/"), ext("Report it at ReportFraud.ftc.gov", "https://reportfraud.ftc.gov/"), int("Loan & Credit Offer Scams", C + "#loan-credit-scams")],
     },
+    hacked: {
+      stepsLabel: "Choose the platform",
+      verdicts: {
+        high: ["Your account is probably compromised", "Secure your email first, then follow the recovery steps for the platform below. Warn friends not to trust messages or payment requests from the account."],
+        medium: ["Someone may have tried to get in", "Change the password now, turn on two-step verification and log out of sessions you don't recognize (steps below)."],
+        low: ["Probably not hacked yet", "A one-off alert is often a failed attempt. Run the security steps below to lock the account down."],
+        none: ["Tick anything you have noticed", "If nothing applies, use the steps below as a routine lockdown."],
+      },
+      signs: [
+        { id: "locked", sev: 3, text: "My password no longer works, or I'm locked out" },
+        { id: "contact", sev: 3, text: "The email or phone number on the account was changed" },
+        { id: "posts", sev: 3, text: "Posts, messages or stories went out that I didn't send" },
+        { id: "friends", sev: 3, text: "Friends say \"I\" asked them for money, codes or to vote for something" },
+        { id: "twofa", sev: 3, text: "Two-step verification was turned off, or a code arrived that I didn't request" },
+        { id: "ads", sev: 2, text: "Ads, purchases or a new payment method appeared that I didn't add" },
+        { id: "alert", sev: 1, text: "I got a \"new login\" alert from a place or device I don't recognize" },
+        { id: "shared-code", sev: 3, text: "I gave someone a verification code or clicked a \"copyright\" or \"verify your account\" link" },
+      ],
+      advice: {
+        locked: "Start the platform's official recovery (links below). Don't pay anyone who offers to recover it for you: account-recovery services contacting you on social media are a known scam.",
+        contact: "The platform's hacked-account flow can send a link to the original email or phone. Check that inbox for a message about the change and use its \"this wasn't me\" link.",
+        posts: "Delete them once you're back in, and post that you were hacked so friends ignore them.",
+        friends: "Tell friends through another channel that the messages are fake. If anyone sent money, they should report it to their bank and at ReportFraud.ftc.gov.",
+        twofa: "Turn it back on with an authenticator app rather than text messages, and save the backup codes.",
+        ads: "Remove the payment method and contact your card issuer to dispute charges you didn't make.",
+        "shared-code": "That code lets someone sign in as you. Change the password now and log out of every other session.",
+      },
+      steps: {
+        Facebook: [
+          "Secure your email account first: change its password and turn on two-step verification. Whoever controls your email can reset everything else.",
+          "Go to facebook.com/hacked (type it yourself) and follow the steps to recover or secure the account.",
+          "Accounts Center › Password and security › Where you're logged in: log out of every session you don't recognize.",
+          "Accounts Center › Password and security › Two-factor authentication: turn it on, preferably with an authentication app.",
+          "Accounts Center › Personal details › Contact info: remove any email or phone number you didn't add.",
+          "Settings › Apps and websites: remove apps you don't recognize. Check Ads Manager for ads or payment methods you didn't add.",
+        ],
+        Instagram: [
+          "Secure your email account first: change its password and turn on two-step verification.",
+          "Go to instagram.com/hacked (type it yourself), or tap \"Forgot password?\" on the login screen. Instagram may ask for a video selfie to confirm it's you.",
+          "Accounts Center › Password and security › Where you're logged in: log out of sessions you don't recognize.",
+          "Accounts Center › Password and security › Two-factor authentication: turn it on with an authentication app.",
+          "Accounts Center › Personal details: remove any email or phone number you didn't add.",
+          "Remember Instagram only contacts you inside the app: Settings › Accounts Center › Password and security › Recent emails shows the messages it really sent.",
+        ],
+        TikTok: [
+          "Secure your email account first: change its password and turn on two-step verification.",
+          "On the login screen tap \"Forgot password?\". If the email or phone was changed, use the in-app \"Report a problem\" option for hacked accounts.",
+          "Settings and privacy › Security › Manage devices: remove devices you don't recognize.",
+          "Settings and privacy › Security › 2-step verification: turn it on with at least two methods.",
+          "Settings and privacy › Account: check the email and phone number are yours.",
+        ],
+        X: [
+          "Secure your email account first: change its password and turn on two-step verification.",
+          "Request a password reset from the X login page. If the email was changed, use the hacked-account form in X's Help Center.",
+          "Settings › Security and account access › Apps and sessions: log out of other sessions and revoke apps you don't recognize.",
+          "Settings › Security and account access › Security › Two-factor authentication: turn it on with an authentication app or security key.",
+          "Settings › Your account › Account information: check the email and phone number are yours.",
+        ],
+      },
+      links: [ext("FTC: how to recover your hacked email or social media account", "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"), int("Password Checker & Generator", "password-tool.html"), int("Hacked Accounts & Recovery", M + "#hacked-accounts")],
+    },
+
+    fakeprofile: {
+      verdicts: {
+        high: ["Very likely a fake or impersonator", "Don't reply, click links, send money or share codes. Report the profile to the platform and block it."],
+        medium: ["Treat this profile with suspicion", "Confirm who it is through a channel you already trust before you engage."],
+        low: ["Probably fine, but stay alert", "One weak sign is common on real profiles. Watch for requests for money, codes or moving the chat elsewhere."],
+        none: ["Tick anything that fits the profile or message", "Check the profile itself and what it's asking you to do."],
+      },
+      signs: [
+        { id: "duplicate", sev: 3, text: "I'm already connected to this person, and this is a second account in their name" },
+        { id: "money", sev: 3, text: "They asked for money, a gift card, crypto, or for me to \"invest\" with them" },
+        { id: "code", sev: 3, text: "They asked me to send a verification code or click a link to \"verify\" or \"vote\"" },
+        { id: "official", sev: 3, text: "It claims to be a company, celebrity, or the platform's support team and contacted me first" },
+        { id: "move", sev: 2, text: "They want to move the conversation to WhatsApp, Telegram or text quickly" },
+        { id: "new", sev: 2, text: "The account is new, or has very few posts, friends or followers" },
+        { id: "photos", sev: 2, text: "The photos look like a model, stock image, or AI-generated face, or a reverse image search finds them under another name" },
+        { id: "romance", sev: 2, text: "They declared strong feelings quickly but can never video call or meet" },
+        { id: "handle", sev: 2, text: "The username has extra letters, numbers or underscores compared with the real account" },
+        { id: "prize", sev: 2, text: "They say I won a giveaway or prize I didn't enter" },
+        { id: "verified", sev: 0, text: "I confirmed it's them by calling or meeting them, or through a channel I already trusted", good: true },
+      ],
+      advice: {
+        duplicate: "Cloned accounts copy a friend's name and photos. Message your friend on their original account or call them, and report the clone as impersonation.",
+        money: "Requests for money, gift cards or crypto from someone you haven't met in person are the core of romance, investment and impersonation scams.",
+        code: "A verification code is the key to your account. Anyone asking for one is trying to take it over.",
+        official: "Platforms, banks and celebrities don't DM you first to ask for money, logins or fees. Report it as impersonation.",
+        move: "Scammers move chats off-platform where it's harder to report and trace them.",
+        photos: "Do a reverse image search (Google Lens or TinEye) on the profile photo. Stolen or generated photos are a strong sign of a fake.",
+        romance: "Refusing video calls while building an emotional bond is the romance-scam pattern. Never send money to someone you've only met online.",
+        handle: "Compare the exact username with the real account's. Impersonators rely on lookalike handles.",
+        prize: "Fake giveaways collect fees, card details or logins. Check the real account to see if the giveaway exists.",
+        verified: "Good. Keep using that trusted channel for anything involving money.",
+      },
+      links: [int("Scam Message Checker", "scam-checker.html"), ext("Report it at ReportFraud.ftc.gov", "https://reportfraud.ftc.gov/"), int("Impersonation & Fake Profiles", M + "#impersonation")],
+    },
   };
 
   function verdictFor(list, ticked) {
@@ -174,7 +271,8 @@
 
       if (list.steps) {
         const devs = Object.keys(list.steps);
-        h += `<h3>Step-by-step checks</h3><div class="buttons" role="group" aria-label="Choose your phone">` +
+        if (!list.steps[state.device]) state.device = devs[0];
+        h += `<h3>${list.stepsLabel ? "Step-by-step recovery" : "Step-by-step checks"}</h3><div class="buttons" role="group" aria-label="${list.stepsLabel || "Choose your phone"}">` +
           devs.map((d) => `<button type="button" class="${state.device === d ? "btn" : "btn-quiet"}" data-device="${d}" aria-pressed="${state.device === d}">${d}</button>`).join("") + `</div>`;
         const steps = list.steps[state.device];
         const done = steps.filter((_, i) => state.done.includes(state.device + i)).length;

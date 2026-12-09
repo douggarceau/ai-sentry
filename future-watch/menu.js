@@ -57,6 +57,18 @@ const MENU = [
       ["Social Graph Analysis", "ai-surveillance-tracking.html#social-graph"],
     ],
   },
+  {
+    label: "SOCIAL MEDIA",
+    items: [
+      ["Hacked Accounts & Recovery", "social-media.html#hacked-accounts"],
+      ["Impersonation & Fake Profiles", "social-media.html#impersonation"],
+      ["Shopping & Investment Scams", "social-media.html#social-scams"],
+      ["Romance Scams & Sextortion", "social-media.html#romance-sextortion"],
+      ["Deepfakes & AI-Generated Content", "social-media.html#deepfakes"],
+      ["Privacy Settings & Oversharing", "social-media.html#privacy-oversharing"],
+      ["Kids & Teens Online", "social-media.html#kids-teens"],
+    ],
+  },
 ];
 
 (function buildMenu() {

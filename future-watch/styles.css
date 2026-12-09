@@ -78,11 +78,11 @@ code, .mono { font-family: var(--font-mono); }
 .menu { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .menu-group { position: relative; }
 .menu-button, .menu > li > a {
-  display: inline-flex; align-items: center; gap: 10px;
-  font: 600 12px/1.2 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 600 12px/1.2 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; text-decoration: none;
   color: var(--ink); background: var(--panel);
   border: 1px solid var(--line-2); border-radius: var(--r);
-  padding: 10px 12px; min-height: 44px; cursor: pointer;
+  padding: 10px 10px; min-height: 44px; cursor: pointer;
   transition: border-color .15s, box-shadow .15s, background .15s;
 }
 .menu-button:hover { border-color: var(--accent); background: var(--panel-2); }

@@ -6,6 +6,7 @@ CATS = {
     "consumer": ("CONSUMER FINANCIAL SECURITY", "consumer-financial-security.html"),
     "cyber": ("AI CYBERSECURITY", "ai-cybersecurity.html"),
     "surv": ("AI SURVEILLANCE & TRACKING", "ai-surveillance-tracking.html"),
+    "social": ("SOCIAL MEDIA", "social-media.html"),
 }
 
 # Every finished tool: (file, name, category, one-line description)
@@ -25,6 +26,8 @@ TOOL_LIST = [
     ("browser-exposure.html", "Browser Exposure Check", "surv", "See what websites learn about your device."),
     ("tracker-check.html", "Unwanted Tracker Check", "surv", "Check your phone and belongings for tracking."),
     ("code-word.html", "Family Code Word Setup", "surv", "Protect your family from voice-clone scam calls."),
+    ("hacked-account.html", "Hacked Account Recovery", "social", "Find out if you were hacked and get back in, step by step."),
+    ("fake-profile.html", "Fake Profile Check", "social", "Spot a fake, cloned or impersonating account."),
 ]
 
 PRIVACY = '<p class="privacy">Runs in your browser. Nothing you enter is sent anywhere.</p>'
@@ -343,6 +346,14 @@ tool_page("code-word.html", "Family Code Word Setup", "surv",
     ["code-word.js"],
     [("Voiceprint Recognition", "voiceprint")])
 
+checklist_page("hacked-account.html", "Hacked Account Recovery", "social", "hacked",
+    "Locked out, or seeing posts you didn't make? Tick what's happened, then follow the recovery steps for Facebook, Instagram, TikTok or X.",
+    [("Hacked Accounts & Recovery", "hacked-accounts"), ("Impersonation & Fake Profiles", "impersonation")])
+
+checklist_page("fake-profile.html", "Fake Profile Check", "social", "fakeprofile",
+    "Got a friend request, follow or DM that feels off? Tick what fits to see how likely it is to be a fake or impersonator.",
+    [("Impersonation & Fake Profiles", "impersonation"), ("Romance Scams & Sextortion", "romance-sextortion"), ("Shopping & Investment Scams", "social-scams")])
+
 # ---- Homepage ----
 groups = ""
 for key, (cname, cpage) in CATS.items():
@@ -353,9 +364,9 @@ for key, (cname, cpage) in CATS.items():
     groups += f'  <section aria-labelledby="t-{key}"><h2 id="t-{key}">{html.escape(cname)} tools</h2>\n    <ul>\n{lis}\n    </ul>\n  </section>\n'
 
 shell("index.html", "Future Watch", f"""  <section class="home-intro">
-    <p class="eyebrow">Scams · Security · Surveillance · Infrastructure</p>
+    <p class="eyebrow">Scams · Security · Surveillance · Social · Infrastructure</p>
     <h1>Future <span>Watch</span></h1>
-    <p class="lede">Working tools to check scams, recover from fraud and protect your accounts, plus short sourced briefings on data centers, AI security and surveillance. Open a category above, or start with a tool.</p>
+    <p class="lede">Working tools to check scams, recover from fraud and protect your accounts, plus short sourced briefings on data centers, AI security, surveillance and social media. Open a category above, or start with a tool.</p>
   </section>
   <div class="home-tools">
 {groups}  </div>""", [], "Working tools and sourced briefings on scams, fraud, AI security, surveillance and data centers.")

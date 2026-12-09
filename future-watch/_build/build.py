@@ -13,6 +13,7 @@ HEADER = """<a class="skip" href="#main">Skip to content</a>
           <li><a href="consumer-financial-security.html">CONSUMER FINANCIAL SECURITY</a></li>
           <li><a href="ai-cybersecurity.html">AI CYBERSECURITY</a></li>
           <li><a href="ai-surveillance-tracking.html">AI SURVEILLANCE &amp; TRACKING</a></li>
+          <li><a href="social-media.html">SOCIAL MEDIA</a></li>
         </ul>
       </noscript>
     </nav>
@@ -41,6 +42,13 @@ TOOLS = {
     "geofence": [("Unwanted Tracker Check", "tracker-check.html"), ("Photo Location Remover", "photo-privacy.html")],
     "social-graph": [("Browser Exposure Check", "browser-exposure.html")],
     "voiceprint": [("Family Code Word Setup", "code-word.html")],
+    "hacked-accounts": [("Hacked Account Recovery", "hacked-account.html"), ("Password Checker & Generator", "password-tool.html")],
+    "impersonation": [("Fake Profile Check", "fake-profile.html"), ("Scam Message Checker", "scam-checker.html")],
+    "social-scams": [("Scam Message Checker", "scam-checker.html"), ("Fake Profile Check", "fake-profile.html")],
+    "romance-sextortion": [("Fake Profile Check", "fake-profile.html")],
+    "deepfakes": [("Family Code Word Setup", "code-word.html"), ("Fake Profile Check", "fake-profile.html")],
+    "privacy-oversharing": [("Photo Location Remover", "photo-privacy.html"), ("Browser Exposure Check", "browser-exposure.html")],
+    "kids-teens": [("Fake Profile Check", "fake-profile.html"), ("Photo Location Remover", "photo-privacy.html")],
     "credit-freezes": [("Credit Freeze Tracker", "freeze-tracker.html")],
     "subscriptions-hidden-fees": [("Subscription & Fee Tracker", "subscriptions.html")],
     "detection-response": [("Email Header Analyzer", "email-headers.html")],
@@ -357,6 +365,56 @@ surveillance = [
                 CARPENTER, ATLAS]),
 ]
 
+FTC_SOCIAL = ("FTC Data Spotlight: Social media, a golden goose for scammers (Oct. 2023)",
+              "https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2023/10/social-media-golden-goose-scammers")
+FTC_HACKED = ("FTC: How to recover your hacked email or social media account",
+              "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account")
+
+social = [
+    dict(id="hacked-accounts", title="Hacked Accounts & Recovery", paras=[
+        "Social media accounts are usually taken over through phishing links, reused passwords, or tricking the owner into sharing a one-time verification code. Once inside, criminals change the email and phone number, turn off two-step verification and use the account to message friends asking for money or codes, which spreads the takeover.",
+        "Recovery starts with the email account behind the profile, because whoever controls it can reset the rest. Each platform runs its own recovery flow; Meta's are at facebook.com/hacked and instagram.com/hacked. Be wary of \"recovery experts\" who contact you offering to restore the account for a fee: the FTC warns these are often scams.",
+    ], action=[("Facebook: secure a hacked account (official)", "https://www.facebook.com/hacked"),
+               ("Instagram: recover a hacked account (official)", "https://www.instagram.com/hacked/")],
+       sources=[FTC_HACKED, ("CISA: Secure Our World (passwords, MFA and updates)", "https://www.cisa.gov/secure-our-world")]),
+    dict(id="impersonation", title="Impersonation & Fake Profiles", paras=[
+        "Impersonators clone a real person's name and photos to message their friends, or pose as companies, celebrities, government agencies and the platforms' own support teams. Lookalike usernames, brand-new accounts and requests to move to another app are common signs.",
+        "The FTC's Impersonation Rule, in effect since April 2024, lets the agency seek money back from people who impersonate government agencies or businesses. Every major platform has an impersonation reporting option, and the person being impersonated can usually report it even without an account.",
+    ], action=[REPORTFRAUD],
+       sources=[("16 CFR Part 461: Trade Regulation Rule on Impersonation of Government and Businesses (eCFR)", "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-461"),
+                ("FTC: Imposter scams", "https://consumer.ftc.gov/features/imposter-scams")]),
+    dict(id="social-scams", title="Shopping & Investment Scams", paras=[
+        "The FTC reported that one in four people who lost money to fraud from 2021 to mid-2023 said it started on social media, with reported losses of $2.7 billion. Online shopping scams, usually ads for products that never arrive, were the most commonly reported type; investment scams caused the largest losses.",
+        "Investment scams often begin with a friendly message or a group chat promising crypto or trading profits, then show fake gains on a website the scammer controls. Before investing with anyone met online, check their registration on FINRA BrokerCheck or the SEC's adviser search.",
+    ], action=[("FINRA BrokerCheck: check a broker or firm", "https://brokercheck.finra.org/"),
+               ("SEC Investment Adviser Public Disclosure", "https://adviserinfo.sec.gov/"), REPORTFRAUD],
+       sources=[FTC_SOCIAL, ("FTC: Online shopping", "https://consumer.ftc.gov/articles/online-shopping")]),
+    dict(id="romance-sextortion", title="Romance Scams & Sextortion", paras=[
+        "Romance scammers build a relationship online, avoid video calls and meeting, then ask for money for an emergency, travel or an investment. Sextortion criminals obtain or fake intimate images and threaten to share them unless paid; the FBI warns that financially motivated sextortion increasingly targets teenage boys.",
+        "Don't pay: payment rarely ends the threats. Stop contact, keep the messages, and report to the FBI. NCMEC's Take It Down service helps remove explicit images of people who were under 18 when they were taken, and StopNCII.org does the same for adults, without the image leaving your device.",
+    ], action=[IC3, ("NCMEC Take It Down: remove images taken when you were under 18", "https://takeitdown.ncmec.org/"),
+               ("StopNCII.org: stop intimate images being shared (adults)", "https://stopncii.org/")],
+       sources=[("FTC: What to know about romance scams", "https://consumer.ftc.gov/articles/what-know-about-romance-scams"),
+                ("FBI: Sextortion", "https://www.fbi.gov/how-we-can-help-you/scams-and-safety/common-scams-and-crimes/sextortion")]),
+    dict(id="deepfakes", title="Deepfakes & AI-Generated Content", paras=[
+        "Generative AI lets criminals produce convincing fake profile photos, cloned voices and videos of real people. The FBI warned in December 2024 that criminals use these to impersonate relatives in crisis calls, fake celebrity endorsements, and create fake identity documents.",
+        "The federal TAKE IT DOWN Act, signed in May 2025, makes it a crime to publish non-consensual intimate images, including AI-generated ones, and requires platforms to remove them within 48 hours of a valid request. A family code word is a simple defence against voice-clone calls.",
+    ], action=[IC3],
+       sources=[("FBI IC3 Public Service Announcement: Criminals use generative AI to facilitate financial fraud (Dec. 2024)", "https://www.ic3.gov/PSA/2024/PSA241203"),
+                ("Congress.gov: S.146, TAKE IT DOWN Act (119th Congress)", "https://www.congress.gov/bill/119th-congress/senate-bill/146")]),
+    dict(id="privacy-oversharing", title="Privacy Settings & Oversharing", paras=[
+        "Public posts, tagged locations, photos with location data, birthdays, pet names and school details give scammers answers to security questions and material for convincing impersonation. Posting travel in real time also shows when a home is empty.",
+        "Review each platform's privacy settings: who can see posts, who can find you by phone number or email, and whether your profile is visible to search engines. Remove location from photos before sharing and turn off location tagging in the camera.",
+    ], sources=[("FTC: How to protect your privacy online", "https://consumer.ftc.gov/articles/how-protect-your-privacy-online"),
+                ("CISA: Secure Our World", "https://www.cisa.gov/secure-our-world")]),
+    dict(id="kids-teens", title="Kids & Teens Online", paras=[
+        "The Children's Online Privacy Protection Act (COPPA) requires websites and apps aimed at children under 13 to get a parent's verifiable consent before collecting their personal information; the FTC updated the rule in 2025. Most major platforms set 13 as their minimum age.",
+        "The U.S. Surgeon General's 2023 advisory on social media and youth mental health recommends limits, device-free times and talking with children about what they see online. If a child is being exploited or threatened, report it to NCMEC's CyberTipline.",
+    ], action=[("NCMEC CyberTipline: report child sexual exploitation", "https://report.cybertip.org/")],
+       sources=[("FTC: Children's Online Privacy Protection Rule (COPPA)", "https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa"),
+                ("U.S. Surgeon General: Social Media and Youth Mental Health advisory (2023)", "https://www.hhs.gov/surgeongeneral/reports-and-publications/youth-mental-health/social-media/index.html")]),
+]
+
 page("data-centers.html", "DATA CENTERS",
      "Power, water, ownership, money, construction, jobs and reliability behind the buildings that run cloud and AI computing.", data_centers)
 page("consumer-financial-security.html", "CONSUMER FINANCIAL SECURITY",
@@ -365,4 +423,6 @@ page("ai-cybersecurity.html", "AI CYBERSECURITY",
      "Defensive uses of AI in security, and how to secure AI systems, based on NIST, CISA and OWASP guidance.", cyber)
 page("ai-surveillance-tracking.html", "AI SURVEILLANCE & TRACKING",
      "Documented surveillance and tracking technologies, how they are used, and the court rulings and laws that govern them.", surveillance)
-print("ok", len(data_centers) + len(consumer) + len(cyber) + len(surveillance))
+page("social-media.html", "SOCIAL MEDIA",
+     "Hacked accounts, fake profiles, scams, deepfakes and privacy on social platforms, with official places to recover and report.", social)
+print("ok", len(data_centers) + len(consumer) + len(cyber) + len(surveillance) + len(social))

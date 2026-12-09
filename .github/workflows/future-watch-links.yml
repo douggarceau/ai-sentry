@@ -1,0 +1,25 @@
+name: Future Watch link check
+
+on:
+  push:
+    paths:
+      - "future-watch/**"
+      - ".github/workflows/future-watch-links.yml"
+  schedule:
+    - cron: "17 14 * * 1"   # every Monday
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check every external link
+        run: python3 future-watch/_build/check_links.py --github

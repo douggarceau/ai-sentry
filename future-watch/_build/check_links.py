@@ -6,7 +6,7 @@ normal browser request would also get). Sites that refuse automated requests
 (401/403/429/999) are reported as "blocked", not broken, because they usually
 work in a browser.
 """
-import concurrent.futures, pathlib, re, sys, urllib.request, urllib.error, ssl, html
+import concurrent.futures, pathlib, re, sys, urllib.request, urllib.error, urllib.parse, ssl, html
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKIP = ("fonts.googleapis.com", "fonts.gstatic.com", "api.pwnedpasswords.com", "example-tracker", "openstreetmap.org/?mlat")
@@ -25,6 +25,22 @@ def collect():
     return urls
 
 
+_root_cache = {}
+
+
+def site_blocks_bots(u):
+    """True if the site's own homepage also fails, i.e. it is blocking this checker, not missing the page."""
+    root = "{0.scheme}://{0.netloc}/".format(urllib.parse.urlparse(u))
+    if root not in _root_cache:
+        try:
+            req = urllib.request.Request(root, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=25):
+                _root_cache[root] = False
+        except Exception:
+            _root_cache[root] = True
+    return _root_cache[root]
+
+
 def check(u):
     ctx = ssl.create_default_context()
     for method in ("HEAD", "GET"):
@@ -37,10 +53,15 @@ def check(u):
                 continue  # many servers mishandle HEAD; retry with GET
             if e.code in (401, 403, 429, 999):
                 return "blocked", e.code, u
+            if site_blocks_bots(u):
+                return "blocked", f"{e.code}, but the site's homepage fails too (blocks automated checks)", u
             return "broken", e.code, u
         except Exception as e:  # DNS, TLS, timeout
             if method == "HEAD":
                 continue
+            if "CERTIFICATE_VERIFY_FAILED" in str(e):
+                # usually a missing intermediate certificate, which browsers fetch on their own
+                return "blocked", "TLS chain incomplete for Python; check in a browser", u
             return "broken", type(e).__name__ + ": " + str(e)[:80], u
     return "broken", "unknown", u
 

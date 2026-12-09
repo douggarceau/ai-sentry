@@ -323,7 +323,7 @@ surveillance = [
     dict(id="voiceprint", title="Voiceprint Recognition", paras=[
         "Speaker recognition systems turn a voice into a mathematical template that can be matched against stored recordings. Banks use it for caller authentication; prisons and investigators have used it to identify speakers on calls. AI voice cloning now challenges voice-based authentication.",
         "Illinois' Biometric Information Privacy Act lists voiceprints as biometric identifiers that require written notice and consent before collection. NIST runs Speaker Recognition Evaluations that measure system accuracy.",
-    ], sources=[("Illinois Biometric Information Privacy Act, 740 ILCS 14", "https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3004&ChapterID=57"),
+    ], sources=[("Illinois Biometric Information Privacy Act, 740 ILCS 14", "https://www.ilga.gov/Legislation/ILCS/Articles?ActID=3004&ChapterID=57"),
                 ("NIST: Speaker Recognition evaluations", "https://www.nist.gov/itl/iad/mig/speaker-recognition"),
                 ("FTC: Voice Cloning Challenge", "https://www.ftc.gov/news-events/contests/ftc-voice-cloning-challenge")]),
     dict(id="gait", title="Gait Recognition", paras=[
@@ -337,7 +337,7 @@ surveillance = [
         "NIST independently tests fingerprint and iris matching algorithms. Matches are probabilistic and are supposed to be reviewed by trained examiners; known misidentifications, such as the FBI's 2004 erroneous fingerprint match of Oregon attorney Brandon Mayfield, led to changes in examiner procedures.",
     ], sources=[("U.S. GAO-16-267: Face Recognition Technology, FBI should better ensure privacy and accuracy (describes the NGI system)", "https://www.gao.gov/products/gao-16-267"),
                 ("NIST: Iris Exchange (IREX) program", "https://www.nist.gov/programs-projects/iris-exchange-irex-overview"),
-                ("U.S. DOJ Office of the Inspector General: review of the FBI's handling of the Brandon Mayfield case (2006)", "https://oig.justice.gov/special/s0601/final.pdf")]),
+                ("U.S. DOJ Office of the Inspector General: review of the FBI's handling of the Brandon Mayfield case (2006)", "https://oig.justice.gov/sites/default/files/archive/special/s0601/final.pdf")]),
     dict(id="digital-forensics", title="Digital Forensics", paras=[
         "Mobile device forensic tools from vendors such as Cellebrite and Magnet Forensics can extract messages, photos, location history and deleted data from phones, and AI features now sort and flag that content. Upturn's 2020 investigation found more than 2,000 U.S. law enforcement agencies had purchased such tools.",
         "In Riley v. California (2014), the Supreme Court held that police generally need a warrant to search a phone seized during an arrest. NIST's Computer Forensics Tool Testing program publishes test results on forensic tools.",

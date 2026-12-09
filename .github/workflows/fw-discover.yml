@@ -1,0 +1,12 @@
+name: Future Watch URL discovery (temporary)
+on:
+  push:
+    paths: [".github/workflows/fw-discover.yml", "future-watch/_build/discover.py"]
+permissions: { contents: read }
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 future-watch/_build/discover.py
